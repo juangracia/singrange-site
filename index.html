@@ -44,6 +44,8 @@
     p, li { color: var(--text); }
     ul { padding-left: 22px; }
     li { margin: 8px 0; }
+    .badge { display: inline-block; margin: 0 0 8px; }
+    .badge img { height: 48px; width: auto; display: block; }
     .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
     .links a {
       display: inline-block;
@@ -66,6 +68,8 @@
     <h1>Know Your Voice</h1>
     <p class="tagline">Find your vocal range in real time, discover your voice type, and see which artists and songs you can actually sing.</p>
 
+    <a class="badge" href="https://apps.apple.com/app/id6774969185"><img src="badge.svg" alt="Download on the App Store" /></a>
+
     <h2>What it does</h2>
     <ul>
       <li>Detects your lowest and highest notes live, using your device's microphone.</li>
@@ -74,10 +78,28 @@
       <li>Tracks your range over time and lets you share your results.</li>
     </ul>
 
+    <h2>New in the latest update</h2>
+    <ul>
+      <li>A songs card on your results: see which songs you can sing now, and which ones Pro shifts into your key.</li>
+      <li>Tap any past test to see its full results again.</li>
+      <li>Tap your lowest and highest notes to hear them.</li>
+      <li>Bigger, easier-to-read text, and a short animated guide for the range test.</li>
+    </ul>
+
+    <!-- COMING WITH 1.0.15: uncomment this block (and delete the one above if you want a single list) only when 1.0.15 is live in the App Store.
+    <h2>New in 1.0.15</h2>
+    <ul>
+      <li>Singer and song pages: tap a singer to see their songs, or a song to see how it fits your range.</li>
+      <li>Karaoke links for each song. With Pro, sing any song in your key.</li>
+    </ul>
+    -->
+
     <h2>Private by design</h2>
     <p>
-      Audio is analyzed live on your device and is never recorded, saved, or sent anywhere.
-      SingRange has no accounts, no ads, and no tracking.
+      Audio is analyzed live on your device and is never recorded, saved, or uploaded.
+      SingRange has no accounts and no ads. It sends anonymous usage analytics (PostHog, servers in
+      the EU) that are not linked to your identity and are never used to track you across other apps
+      or websites. Details are in the privacy policy.
     </p>
 
     <div class="links">
