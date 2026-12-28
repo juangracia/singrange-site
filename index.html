@@ -2,108 +2,245 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow" />
-  <title>SingRange &mdash; Know Your Voice</title>
-  <meta name="description" content="SingRange finds your vocal range in real time, classifies your voice type, and matches you to artists and songs you can sing." />
-  <style>
-    :root {
-      --bg: #0D0C0F;
-      --surface: #1A1816;
-      --text: #F0EDE8;
-      --text-secondary: #8A8580;
-      --coral: #FF6B6B;
-      --teal: #4ECDC4;
-      --border: #2A2725;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
-    .brand {
-      display: inline-block;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, var(--coral), var(--teal));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 10px;
-    }
-    h1 { font-size: 40px; margin: 0 0 12px; line-height: 1.1; }
-    .tagline { color: var(--text-secondary); font-size: 18px; margin-bottom: 36px; }
-    h2 { font-size: 20px; margin: 40px 0 10px; }
-    p, li { color: var(--text); }
-    ul { padding-left: 22px; }
-    li { margin: 8px 0; }
-    .badge { display: inline-block; margin: 0 0 8px; }
-    .badge img { height: 48px; width: auto; display: block; }
-    .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
-    .links a {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .links a:hover { border-color: var(--teal); }
-    a { color: var(--teal); }
-    footer { margin-top: 56px; color: var(--text-secondary); font-size: 14px; border-top: 1px solid var(--border); padding-top: 20px; }
-  </style>
+  <script>
+    // Spanish browsers go to the Spanish page, unless the visitor asked for English.
+    if (/^es\b/i.test(navigator.language || '') && !/[?&]lang=en\b/.test(location.search)) location.replace('es/index.html');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SingRange: find your vocal range and the songs that fit your voice</title>
+  <meta name="description" content="A free iPhone app that finds your vocal range and voice type from two notes, then shows the songs and singers that fit your voice. No account, no ads." />
+  <meta name="theme-color" content="#14110d" />
+  <link rel="canonical" href="https://juangracia.github.io/singrange-site/" />
+  <link rel="alternate" hreflang="en" href="https://juangracia.github.io/singrange-site/" />
+  <link rel="alternate" hreflang="es" href="https://juangracia.github.io/singrange-site/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://juangracia.github.io/singrange-site/" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png" />
+  <link rel="apple-touch-icon" href="img/icon-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SingRange" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://juangracia.github.io/singrange-site/" />
+  <meta property="og:title" content="Sing songs that fit your voice." />
+  <meta property="og:description" content="A free iPhone app that finds your vocal range and voice type from two notes, then shows the songs and singers that fit your voice. No account, no ads." />
+  <meta property="og:image" content="https://juangracia.github.io/singrange-site/img/og-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sing songs that fit your voice." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="landing.css" />
+  <script>document.documentElement.className = 'js';</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SingRange",
+  "description": "A free iPhone app that finds your vocal range and voice type from two notes, then shows the songs and singers that fit your voice. No account, no ads.",
+  "url": "https://juangracia.github.io/singrange-site/",
+  "installUrl": "https://apps.apple.com/app/id6774969185",
+  "image": "https://juangracia.github.io/singrange-site/img/icon-180.png",
+  "operatingSystem": "iOS",
+  "applicationCategory": "MultimediaApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Juan Gracia"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
 </head>
 <body>
-  <main class="wrap">
-    <span class="brand">SingRange</span>
-    <h1>Know Your Voice</h1>
-    <p class="tagline">Find your vocal range in real time, discover your voice type, and see which artists and songs you can actually sing.</p>
+  <header class="wrap top">
+    <a class="brand" href="index.html?lang=en"><img src="img/icon-64.png" width="32" height="32" alt="" />SingRange</a>
+    <a class="lang" href="es/index.html" hreflang="es" lang="es">Español</a>
+  </header>
 
-    <a class="badge" href="https://apps.apple.com/app/id6774969185"><img src="badge.svg" alt="Download on the App Store" /></a>
+  <main>
+    <section class="hero">
+      <div class="hero-copy wrap">
+        <h1>Sing songs that fit your voice.</h1>
+        <p class="lede">No more cracking on the chorus. SingRange listens to two notes, names your voice type and shows the songs and singers that sit right where you sing.</p>
+        <div class="get">
+          <a class="badge" href="https://apps.apple.com/app/id6774969185?ct=landing"><img src="badge.svg" width="162" height="54" alt="Download on the App Store" /></a>
+          <div class="qr"><img src="img/qr.svg" width="84" height="84" alt="QR code for SingRange on the App Store" /><span>Reading on a computer? Scan with your iPhone.</span></div>
+        </div>
+      </div>
 
-    <h2>What it does</h2>
-    <ul>
-      <li>Detects your lowest and highest notes live, using your device's microphone.</li>
-      <li>Classifies your voice type, from bass to soprano.</li>
-      <li>Matches you to artists and songs that sit in your range.</li>
-      <li>Opens any singer or song with links to lyrics, listening and karaoke.</li>
-      <li>Tracks your range over time and lets you share your results.</li>
-    </ul>
+      <div class="stage" id="stage" role="group" aria-label="Try it: five example songs against one voice" data-voice="Baritone" data-say-range="{lo} to {hi}" data-say-fit="Songs that fit this voice: {n} of 5." data-say-key="In your key, all 5 songs fit." data-say-notes="{name}: from {lo} up to {hi}.">
+        <div class="field">
+          <div class="keys"></div>
+          <div class="band"></div>
+          <p class="voice-label" id="band-label">Baritone, A2 to A4</p>
+          <div class="songs">
+          <button class="song" type="button" data-lo="57" data-hi="67"><span class="pill" style="--lo:57;--hi:67;--sh:0"><i class="out"></i><i class="in"></i><b class="b-lo"></b><b class="b-hi"></b></span><span class="name">Lullaby</span></button>
+          <button class="song" type="button" data-lo="52" data-hi="70"><span class="pill" style="--lo:52;--hi:70;--sh:0"><i class="out"></i><i class="in"></i><b class="b-lo"></b><b class="b-hi"></b></span><span class="name">Road trip</span></button>
+          <button class="song" type="button" data-lo="52" data-hi="76"><span class="pill" style="--lo:52;--hi:76;--sh:0"><i class="out"></i><i class="in"></i><b class="b-lo"></b><b class="b-hi"></b></span><span class="name">Big ballad</span></button>
+          <button class="song" type="button" data-lo="48" data-hi="66"><span class="pill" style="--lo:48;--hi:66;--sh:0"><i class="out"></i><i class="in"></i><b class="b-lo"></b><b class="b-hi"></b></span><span class="name">First dance</span></button>
+          <button class="song" type="button" data-lo="65" data-hi="75"><span class="pill" style="--lo:65;--hi:75;--sh:0"><i class="out"></i><i class="in"></i><b class="b-lo"></b><b class="b-hi"></b></span><span class="name">The dare</span></button>
+          </div>
+        </div>
+        <div class="controls">
+          <p class="say" id="say">Songs that fit this voice: 2 of 5.</p>
+          <div class="js-only">
+            <div class="toggle">
+              <button type="button" data-key="original" aria-pressed="true">Original key</button>
+              <button type="button" data-key="yours" aria-pressed="false">Your key</button>
+            </div>
+            <fieldset class="voices">
+              <legend>Pick a voice</legend>
+            <button type="button" data-voice="40" aria-pressed="false">Bass</button>
+            <button type="button" data-voice="45" aria-pressed="true">Baritone</button>
+            <button type="button" data-voice="48" aria-pressed="false">Tenor</button>
+            <button type="button" data-voice="53" aria-pressed="false">Contralto</button>
+            <button type="button" data-voice="57" aria-pressed="false">Mezzo</button>
+            <button type="button" data-voice="60" aria-pressed="false">Soprano</button>
+            </fieldset>
+            <p class="hint">These five songs are made up. Tap one to hear its lowest and highest note. Can you reach both? This page never uses your microphone.</p>
+          </div>
+          <noscript><p class="hint">Five made-up songs against a baritone voice. The parts outside the band are the notes that crack.</p></noscript>
+        </div>
+      </div>
+    </section>
 
-    <h2>New in the latest update</h2>
-    <ul>
-      <li>Tap a singer to see their songs, or a song to see how it fits your range and hear its notes.</li>
-      <li>Lyrics, listening and karaoke links for every song, free. Karaoke opens in the original key.</li>
-      <li>With Pro, a karaoke link in your key, so you can sing any song in your key.</li>
-      <li>A softer keyboard sound and a plain progress sentence in History.</li>
-    </ul>
+    <section class="test wrap">
+      <div class="test-head">
+        <h2>Sing your lowest note, then your highest. That is the whole test.</h2>
+        <p class="lede">You see each note while you hold it. About a minute later you have your range, your voice type and a famous singer you sing like. You do not need to read music, and your voice is never recorded.</p>
+      </div>
+      <div class="takes">
+        <figure class="low"><div class="shot"><img src="img/low-en.webp" width="780" height="1300" alt="SingRange during the test: finding your lowest note, G3, hold steady" loading="lazy" /></div><figcaption>Slide down as far as you can and hold.</figcaption></figure>
+        <figure class="high"><div class="shot"><img src="img/high-en.webp" width="780" height="1300" alt="SingRange during the test: now your highest note, E5, range captured" loading="lazy" /></div><figcaption>Slide up as far as you can and hold.</figcaption></figure>
+        <figure class="res"><div class="shot"><img src="img/result-en.webp" width="780" height="1300" alt="SingRange result: range G3 to E5, contralto, with the singers whose range is closest" loading="lazy" /></div><figcaption>Your range, your voice type and the singers closest to you.</figcaption></figure>
+      </div>
+    </section>
 
-    <h2>Private by design</h2>
-    <p>
-      Audio is analyzed live on your device and is never recorded, saved, or uploaded.
-      SingRange has no accounts and no ads. It sends anonymous usage analytics (PostHog, servers in
-      the EU) that are not linked to your identity and are never used to track you across other apps
-      or websites. Details are in the privacy policy.
-    </p>
-
-    <div class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="support.html">Support</a>
-      <a href="mailto:juanmgracia@gmail.com">Contact</a>
+    <div class="paper">
+      <div class="rule"><section class="moment wrap">
+        <div class="words">
+          <h2>Walk into karaoke with songs you can finish.</h2>
+          <p class="lede">Look up a song and see how it sits against your range before you grab the microphone.</p>
+          <p>Too high? SingRange tells you how many semitones to move it, and helps you find a karaoke track in that key. Lyrics and listening links are on the same page.</p>
+          <p class="small">Key shifts and karaoke in your key are part of Pro, as shown here. Your first key shift is free. Song ranges are approximate, so check by ear.</p>
+        </div>
+        <div class="shot"><img src="img/song-en.webp" width="780" height="1400" alt="A song page in SingRange: the song does not fit the range, sing it 5 semitones lower and it fits, with a link to find a karaoke track in this key" loading="lazy" /></div>
+      </section></div>
+      <div class="rule"><section class="moment flip wrap">
+        <div class="words">
+          <h2>Meet the singers who share your range.</h2>
+          <p class="lede">The list ranks famous voices by how close they are to yours. Open a singer to see the songs you can check against your own range.</p>
+        </div>
+        <div class="shot"><img src="img/singers-en.webp" width="780" height="1300" alt="A list of artists in your range in SingRange, each with a match percentage" loading="lazy" /></div>
+      </section></div>
+      <section class="moment wrap">
+        <div class="words">
+          <h2>Test again next month and see what moved.</h2>
+          <p class="lede">Practice, lessons or a choir season: every test adds a bar, so you can see your low and high notes spread apart.</p>
+          <p class="small">The full history and progress chart are part of Pro, as shown here. Free keeps your latest tests.</p>
+        </div>
+        <div class="shot"><img src="img/history-en.webp" width="780" height="1300" alt="SingRange history: five tests as vertical bars that grow over seven weeks, with milestones for each new top note" loading="lazy" /></div>
+      </section>
     </div>
 
-    <footer>
-      &copy; 2026 Juan Gracia. SingRange.
-    </footer>
+    <section class="types wrap">
+      <h2>Bass, tenor, soprano? Know before the audition.</h2>
+      <p class="lede">These are the ranges SingRange uses to name a voice. Real voices overlap, and yours may reach past the edges. Tap one to hear where it starts and ends.</p>
+      <div class="chart">
+        <div class="oct" style="--at:10"><span>C3</span></div>
+        <div class="oct" style="--at:22"><span>C4</span></div>
+        <div class="oct" style="--at:34"><span>C5</span></div>
+        <div class="bars">
+          <button class="voice" type="button" data-lo="40" style="--lo:40"><span class="bar"></span><span class="name">Bass <small>E2<br />E4</small></span></button>
+          <button class="voice" type="button" data-lo="45" style="--lo:45"><span class="bar"></span><span class="name">Baritone <small>A2<br />A4</small></span></button>
+          <button class="voice" type="button" data-lo="48" style="--lo:48"><span class="bar"></span><span class="name">Tenor <small>C3<br />C5</small></span></button>
+          <button class="voice" type="button" data-lo="53" style="--lo:53"><span class="bar"></span><span class="name">Contralto <small>F3<br />F5</small></span></button>
+          <button class="voice" type="button" data-lo="57" style="--lo:57"><span class="bar"></span><span class="name">Mezzo <small>A3<br />A5</small></span></button>
+          <button class="voice" type="button" data-lo="60" style="--lo:60"><span class="bar"></span><span class="name">Soprano <small>C4<br />C6</small></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper">
+      <div class="deal wrap">
+        <h2>The test is free. So are the matches.</h2>
+        <div class="deal-cols">
+          <div>
+            <h3>Free</h3>
+            <ul>
+            <li>Range test and voice type</li>
+            <li>Singer matches</li>
+            <li>Song pages with lyrics and listening links</li>
+            <li>Karaoke links in the original key</li>
+            <li>Sharing your result</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pro</h3>
+            <ul>
+            <li>Any song moved into your key</li>
+            <li>Karaoke links in your key</li>
+            <li>My songs and genre picks</li>
+            <li>Full history and progress over time</li>
+            <li>A profile for each singer at home</li>
+            </ul>
+            <p class="small">One payment. No subscription. The app shows the price in your currency before you buy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="wrap">
+        <h2>Before you download</h2>
+        <div class="faq-list">
+        <details>
+          <summary>What is a vocal range?</summary>
+          <p>It is the distance between the lowest and the highest note you can sing. SingRange writes it as two notes, for example G3 to E5, and tells you how many octaves and semitones lie between them.</p>
+        </details>
+        <details>
+          <summary>Is my voice recorded?</summary>
+          <p>No. Audio is analyzed live on your phone and is never recorded, saved or uploaded. SingRange has no accounts and no ads. It sends anonymous usage analytics (PostHog, servers in the EU) that are not linked to your identity and are never used to track you across other apps or websites. The <a href="privacy-policy.html">privacy policy</a> has the details.</p>
+        </details>
+        <details>
+          <summary>How exact are the song ranges?</summary>
+          <p>They are approximate. They can be off by a couple of semitones, so use them to choose what to try and let your ear decide.</p>
+        </details>
+        <details>
+          <summary>Can my range change?</summary>
+          <p>Yes. It shifts with warm-up, tiredness, practice and the time of day. That is why the app keeps your past tests, so you can compare.</p>
+        </details>
+        <details>
+          <summary>Does it work on Android?</summary>
+          <p>Not at the moment. SingRange is an iPhone app.</p>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <div class="words">
+          <h2>Go find your song.</h2>
+          <p class="lede">Two notes, about a minute, and no account to create.</p>
+          <a class="badge" href="https://apps.apple.com/app/id6774969185?ct=landing"><img src="badge.svg" width="162" height="54" alt="Download on the App Store" /></a>
+        </div>
+        <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <nav>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:juanmgracia@gmail.com">Contact</a>
+    </nav>
+    <p>Artist and song names belong to their owners and appear only to identify them. Nobody shown here endorses SingRange. App Store and iPhone are trademarks of Apple Inc.</p>
+    <p>&copy; 2026 Juan Gracia. SingRange.</p>
+  </footer>
+  <script src="landing.js" defer></script>
 </body>
 </html>
